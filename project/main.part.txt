@@ -6,8 +6,8 @@ part "קופסת כוורת" {
   made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
 
-  param length = 175 mm in 100..250 mm "אורך"
-  param width = 120 mm in 70..250 mm "רוחב"
+  param length = 160 mm in 100..250 mm "אורך"
+  param width = 110 mm in 70..250 mm "רוחב"
   param high = 90 mm in 60..200 mm "גובה בשתי הפינות הרחוקות"
   param low = 50 mm in 35..200 mm "גובה בפינה הימנית האחורית"
   param wall = 3 mm in 2..6 mm "עובי דופן"
@@ -17,6 +17,9 @@ part "קופסת כוורת" {
   param rim = 6 mm in 4..15 mm "פס עליון מלא"
   param base = 8 mm in 5..20 mm "פס תחתון מלא"
   param post = 8 mm in 6..20 mm "עמוד פינה"
+  param slot_w = 25 mm in 15..60 mm "רוחב התא הצר ליד הפאה הגבוהה"
+  param slot_split: ratio = 0.333 in 0.2..0.8 "חלק התא הקדמי מתוך התא הצר"
+  param divider = 2.4 mm in 1.6..4 mm "עובי מחיצות"
 
   // why: the fourth corner climbs from the low one at the same slope as the long back side
   let next = low + (high - low) * width / length
@@ -24,6 +27,9 @@ part "קופסת כוורת" {
   let y0 = -width / 2
   let front_drop = (high - next) / length
   let back_drop = (high - low) / length
+  // why: the long divider starts one clear slot from the inside of the high side
+  let div_x = x0 + wall + slot_w
+  let split_y = y0 + wall + slot_split * (width - 2 * wall - divider)
 
   // The solid block that the box is hollowed from
   sketch plan on xy { outline = rect(length, width, corner: 4 mm) }
@@ -32,6 +38,14 @@ part "קופסת כוורת" {
   // The open inside, down to the full floor
   sketch inside_plan on body.top { inside_area = rect(length - 2 * wall, width - 2 * wall, corner: 1.5 mm) }
   cavity = cut(inside_plan, depth: high - floor_t)
+
+  // Dividers: one across the box, and one that splits the slot behind it into a third and two thirds
+  sketch divider_plan on xy {
+    across = rect(divider, width - wall, center: [div_x + divider / 2, 0])
+    split = rect(slot_w + wall / 2 + divider / 2, divider, center: [x0 + wall / 2 + (slot_w + wall / 2 + divider / 2) / 2, split_y + divider / 2])
+    dividers = across + split
+  }
+  walls_inside = extrude(divider_plan, high - 1 mm, from: 1 mm)
 
   // The sloping top: straight along each side, through all four corner heights
   let u = formula(a, is: (1 - a) / 2)
@@ -42,21 +56,22 @@ part "קופסת כוורת" {
   // A small bevel under the floor, against a flared first layer
   foot = chamfer(edges(body.bottom, body.sides), 0.6 mm)
 
+  // why: each net is cut just through its own wall, so a divider behind it stays whole
   // Honeycomb of the front, which falls to the right
   sketch front_net on xz(width / 2) {
     window = polygon([[x0 + post, base], [-x0 - post, base], [-x0 - post, high - rim - front_drop * (length - post)], [x0 + post, high - rim - front_drop * post]])
     cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
-  front_cells = cut(front_net, depth: wall + 1 mm)
+  front_cells = cut(front_net, depth: wall)
 
   // Honeycomb of the back
-  sketch back_net on xz(wall + 1 mm - width / 2) {
+  sketch back_net on xz(wall - width / 2) {
     window = polygon([[x0 + post, base], [-x0 - post, base], [-x0 - post, high - rim - back_drop * (length - post)], [x0 + post, high - rim - back_drop * post]])
     cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
-  back_cells = cut(back_net, depth: wall + 1 mm)
+  back_cells = cut(back_net, depth: wall)
 
   // Honeycomb of the low short side; its window has a sliver up to full height, so its rows line up with the other sides
   sketch right_net on yz(length / 2) {
@@ -64,15 +79,23 @@ part "קופסת כוורת" {
     cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
-  right_cells = cut(right_net, depth: wall + 1 mm)
+  right_cells = cut(right_net, depth: wall)
 
   // Honeycomb of the high short side
-  sketch left_net on yz(wall + 1 mm - length / 2) {
+  sketch left_net on yz(wall - length / 2) {
     window = rect(width - 2 * post, high - rim - base, center: [0, (high - rim + base) / 2])
     cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
-  left_cells = cut(left_net, depth: wall + 1 mm)
+  left_cells = cut(left_net, depth: wall)
+
+  // Honeycomb of the long divider
+  sketch divider_net on yz(div_x + divider + 1 mm) {
+    window = polygon([[y0 + post, base], [-y0 - post, base], [-y0 - post, high - rim - back_drop * (slot_w + 2 * wall)], [y0 + post + 0.5 mm, high - rim - front_drop * (slot_w + 2 * wall)], [y0 + post, high - rim]])
+    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
+    net = window & cells
+  }
+  divider_cells = cut(divider_net, depth: divider + 1 mm)
 
   // Prints standing on its floor
   frame print_bed = place(body.bottom, at: [0, 0])

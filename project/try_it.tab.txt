@@ -1,17 +1,618 @@
-{"title": "Try it", "show": "world", "format": "4.160", "physics": 8, "result": "simulated",
- "about": "הקופסה על דלפק המטבח, וממלאים אותה בפירות",
- "place": "kitchen",
- "design": {"hollow": ["main"]},
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "about": "הקופסה על השולחן, וממיינים לתוכה שפורפרות משחה",
+ "place": "desk",
+ "design": {
+  "standIns": {
+   "main": [
+    {
+     "box": [
+      "main.length",
+      "main.width",
+      "main.floor_t"
+     ],
+     "at": [
+      0,
+      0,
+      "main.floor_t/2"
+     ]
+    },
+    {
+     "prism": [
+      [
+       "-main.length/2",
+       0
+      ],
+      [
+       "main.length/2",
+       0
+      ],
+      [
+       "main.length/2",
+       "(main.low + (main.high - main.low) * main.width / main.length)"
+      ],
+      [
+       "-main.length/2",
+       "main.high"
+      ]
+     ],
+     "width": "main.wall",
+     "at": [
+      0,
+      "-main.width/2 + main.wall/2",
+      0
+     ]
+    },
+    {
+     "prism": [
+      [
+       "-main.length/2",
+       0
+      ],
+      [
+       "main.length/2",
+       0
+      ],
+      [
+       "main.length/2",
+       "main.low"
+      ],
+      [
+       "-main.length/2",
+       "main.high"
+      ]
+     ],
+     "width": "main.wall",
+     "at": [
+      0,
+      "main.width/2 - main.wall/2",
+      0
+     ]
+    },
+    {
+     "box": [
+      "main.wall",
+      "main.width",
+      "main.high"
+     ],
+     "at": [
+      "-main.length/2 + main.wall/2",
+      0,
+      "main.high/2"
+     ]
+    },
+    {
+     "box": [
+      "main.wall",
+      "main.width",
+      "main.low"
+     ],
+     "at": [
+      "main.length/2 - main.wall/2",
+      0,
+      "main.low/2"
+     ]
+    },
+    {
+     "box": [
+      "main.divider",
+      "main.width",
+      "(main.high - 8 mm)"
+     ],
+     "at": [
+      "-main.length/2 + main.wall + main.slot_w + main.divider/2",
+      0,
+      "(main.high - 8 mm)/2"
+     ]
+    },
+    {
+     "box": [
+      "main.slot_w",
+      "main.divider",
+      "(main.high - 8 mm)"
+     ],
+     "at": [
+      "-main.length/2 + main.wall + main.slot_w/2",
+      "-main.width/2 + main.wall + main.slot_split * (main.width - 2 * main.wall - main.divider) + main.divider/2",
+      "(main.high - 8 mm)/2"
+     ]
+    }
+   ]
+  }
+ },
  "props": {
-  "apple": {"model": "apple", "at": ["main.xmax + 60 mm", "-45 mm", 0]},
-  "apple_b": {"model": "apple", "at": ["main.xmax + 150 mm", "15 mm", 0], "turn": [0, 0, "70 deg"]},
-  "lemon": {"model": "lemon", "at": ["main.xmin - 70 mm", "-40 mm", 0]}},
- "grips": {"design": {"kind": "edge", "at": [0, "main.ymin + 1.5 mm", "75 mm"], "from": [0, 0, 1], "thumb": [0, -1, 0]}},
- "camera": {"from": ["24 deg", "16 deg"], "at": ["15 mm", 0, "55 mm"], "span": "520 mm"},
+  "tube_big": {
+   "mass": "90 g",
+   "at": [
+    "main.xmax + 60 mm",
+    "-40 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "28.8 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#2f7fc1",
+     "material": "PP"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "14 mm"
+      ],
+      [
+       "14.4 mm",
+       "14 mm"
+      ],
+      [
+       "18 mm",
+       "19 mm"
+      ],
+      [
+       "17.28 mm",
+       "72 mm"
+      ],
+      [
+       "8.1 mm",
+       "112 mm"
+      ],
+      [
+       0,
+       "112 mm"
+      ]
+     ],
+     "color": "#f4f6f8",
+     "material": "PE"
+    },
+    {
+     "box": [
+      "36 mm",
+      "2.4 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "113 mm"
+     ],
+     "color": "#f4f6f8",
+     "material": "PE"
+    }
+   ]
+  },
+  "tube_mid": {
+   "mass": "50 g",
+   "at": [
+    "main.xmax + 60 mm",
+    "25 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "22.4 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#d2553f",
+     "material": "PP"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "14 mm"
+      ],
+      [
+       "11.2 mm",
+       "14 mm"
+      ],
+      [
+       "14 mm",
+       "19 mm"
+      ],
+      [
+       "13.44 mm",
+       "57 mm"
+      ],
+      [
+       "6.3 mm",
+       "87 mm"
+      ],
+      [
+       0,
+       "87 mm"
+      ]
+     ],
+     "color": "#f6d9d2",
+     "material": "PE"
+    },
+    {
+     "box": [
+      "28 mm",
+      "2.4 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "88 mm"
+     ],
+     "color": "#f6d9d2",
+     "material": "PE"
+    }
+   ]
+  },
+  "tube_small": {
+   "mass": "20 g",
+   "at": [
+    "main.xmin - 45 mm",
+    "-45 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "15.2 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#4d9a57",
+     "material": "PP"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "14 mm"
+      ],
+      [
+       "7.6 mm",
+       "14 mm"
+      ],
+      [
+       "9.5 mm",
+       "19 mm"
+      ],
+      [
+       "9.12 mm",
+       "45 mm"
+      ],
+      [
+       "4.275 mm",
+       "67 mm"
+      ],
+      [
+       0,
+       "67 mm"
+      ]
+     ],
+     "color": "#e9f3e4",
+     "material": "PE"
+    },
+    {
+     "box": [
+      "19 mm",
+      "2.4 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "68 mm"
+     ],
+     "color": "#e9f3e4",
+     "material": "PE"
+    }
+   ]
+  },
+  "tube_slim": {
+   "mass": "25 g",
+   "at": [
+    "main.xmin - 45 mm",
+    "5 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "15.2 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#e0a020",
+     "material": "PP"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "14 mm"
+      ],
+      [
+       "7.6 mm",
+       "14 mm"
+      ],
+      [
+       "9.5 mm",
+       "19 mm"
+      ],
+      [
+       "9.12 mm",
+       "51 mm"
+      ],
+      [
+       "4.275 mm",
+       "77 mm"
+      ],
+      [
+       0,
+       "77 mm"
+      ]
+     ],
+     "color": "#fff3cf",
+     "material": "PE"
+    },
+    {
+     "box": [
+      "19 mm",
+      "2.4 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "78 mm"
+     ],
+     "color": "#fff3cf",
+     "material": "PE"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "22 deg"
+  ],
+  "at": [
+   "15 mm",
+   0,
+   "55 mm"
+  ],
+  "span": "470 mm"
+ },
  "scenes": [
-  {"title": "ממלאים בפירות", "duration": "8 s", "expect": ["apple on design", "apple_b on design", "lemon on design", "design stays upright"],
-   "inputs": ["main.xsize >= 172 mm", "main.ysize >= 95 mm", "main.zsize <= 130 mm"],
+  {
+   "title": "ממיינים שפורפרות",
+   "duration": "11.5 s",
+   "expect": [
+    "tube_big on design",
+    "tube_mid on design",
+    "tube_small on design",
+    "tube_slim on design",
+    "design stays upright"
+   ],
+   "inputs": [
+    "main.slot_w >= 22 mm",
+    "main.xsize >= 120 mm",
+    "main.zsize <= 130 mm"
+   ],
    "steps": [
-    {"t": "0.6 s", "for": "1.5 s", "carry": "apple", "to": ["design", "main.xmin + 48 mm", 0, "main.floor_t + 3 mm"], "lift": "main.zmax + 50 mm", "button": "למלא את הקופסה"},
-    {"t": "2.9 s", "for": "1.5 s", "carry": "apple_b", "to": ["design", "main.xmax - 46 mm", "14 mm", "main.floor_t + 3 mm"], "lift": "main.zmax + 50 mm"},
-    {"t": "5.2 s", "for": "1.5 s", "carry": "lemon", "to": ["design", 0, "-10 mm", "main.zmax + 2 mm"], "lift": "80 mm"}]}]}
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "carry": "tube_small",
+     "to": [
+      "design",
+      "main.xmin + main.wall + main.slot_w / 2",
+      "main.ymin + main.wall + 17 mm",
+      "main.zmax + 12 mm"
+     ],
+     "lift": "15 mm",
+     "button": "למיין את השפורפרות"
+    },
+    {
+     "t": "1.8 s",
+     "for": "0.8 s",
+     "carry": "tube_small",
+     "to": [
+      "design",
+      "main.xmin + main.wall + main.slot_w / 2",
+      "main.ymin + main.wall + 17 mm",
+      "main.floor_t + 1.5 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "1.2 s",
+     "carry": "tube_slim",
+     "to": [
+      "design",
+      "main.xmin + main.wall + main.slot_w / 2",
+      "20 mm",
+      "main.zmax + 12 mm"
+     ],
+     "lift": "15 mm"
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.8 s",
+     "carry": "tube_slim",
+     "to": [
+      "design",
+      "main.xmin + main.wall + main.slot_w / 2",
+      "20 mm",
+      "main.floor_t + 1.5 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "5.8 s",
+     "for": "1.2 s",
+     "carry": "tube_big",
+     "to": [
+      "design",
+      "-22 mm",
+      "-20 mm",
+      "main.zmax + 12 mm"
+     ],
+     "lift": "15 mm"
+    },
+    {
+     "t": "7 s",
+     "for": "0.8 s",
+     "carry": "tube_big",
+     "to": [
+      "design",
+      "-22 mm",
+      "-20 mm",
+      "main.floor_t + 1.5 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "8.4 s",
+     "for": "1.2 s",
+     "carry": "tube_mid",
+     "to": [
+      "design",
+      "25 mm",
+      "18 mm",
+      "main.zmax + 12 mm"
+     ],
+     "lift": "15 mm"
+    },
+    {
+     "t": "9.6 s",
+     "for": "0.8 s",
+     "carry": "tube_mid",
+     "to": [
+      "design",
+      "25 mm",
+      "18 mm",
+      "main.floor_t + 1.5 mm"
+     ],
+     "lift": 0
+    }
+   ]
+  }
+ ],
+ "grips": {
+  "tube_big": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "110 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "tube_mid": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "85 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "tube_small": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "65 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "tube_slim": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "75 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "design": {
+   "kind": "edge",
+   "at": [
+    "15 mm",
+    "main.ymin + 1.5 mm",
+    "70 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ }
+}
