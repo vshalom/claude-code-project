@@ -1,0 +1,17 @@
+{"title": "Try it", "show": "world", "format": "4.160", "physics": 8, "result": "simulated",
+ "about": "הקופסה על דלפק המטבח, וממלאים אותה בפירות",
+ "place": "kitchen",
+ "design": {"hollow": ["main"]},
+ "props": {
+  "apple": {"model": "apple", "at": ["main.xmax + 60 mm", "-45 mm", 0]},
+  "apple_b": {"model": "apple", "at": ["main.xmax + 150 mm", "15 mm", 0], "turn": [0, 0, "70 deg"]},
+  "lemon": {"model": "lemon", "at": ["main.xmin - 70 mm", "-40 mm", 0]}},
+ "grips": {"design": {"kind": "edge", "at": [0, "main.ymin + 1.5 mm", "62 mm"], "from": [0, 0, 1], "thumb": [0, -1, 0]}},
+ "camera": {"from": ["24 deg", "16 deg"], "at": ["15 mm", 0, "55 mm"], "span": "520 mm"},
+ "scenes": [
+  {"title": "ממלאים בפירות", "duration": "8 s", "expect": ["apple on design", "apple_b on design", "lemon on design", "design stays upright"],
+   "inputs": ["main.xsize >= 172 mm", "main.ysize >= 95 mm", "main.zsize <= 130 mm"],
+   "steps": [
+    {"t": "0.6 s", "for": "1.5 s", "carry": "apple", "to": ["design", "main.xmin + 48 mm", 0, "main.floor_t + 3 mm"], "lift": "main.zmax + 50 mm", "button": "למלא את הקופסה"},
+    {"t": "2.9 s", "for": "1.5 s", "carry": "apple_b", "to": ["design", "main.xmax - 46 mm", "14 mm", "main.floor_t + 3 mm"], "lift": "main.zmax + 50 mm"},
+    {"t": "5.2 s", "for": "1.5 s", "carry": "lemon", "to": ["design", 0, "-10 mm", "main.zmax + 2 mm"], "lift": "80 mm"}]}]}
