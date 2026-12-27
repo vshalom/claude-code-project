@@ -2,7 +2,7 @@ partdown 3
 part "קופסת כוורת" {
   material "PLA"
   color "#e3a32b"
-  // why: the few cells trimmed under the slope only leave roofs about 9 mm long, which can bridge
+  // why: only whole cells are kept, so their pointed roofs hold themselves up
   made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
 
@@ -45,7 +45,7 @@ part "קופסת כוורת" {
   // Honeycomb of the front, which falls to the right
   sketch front_net on xz(width / 2) {
     window = polygon([[x0 + post, base], [-x0 - post, base], [-x0 - post, high - rim - front_drop * (length - post)], [x0 + post, high - rim - front_drop * post]])
-    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 1 mm))
+    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
   front_cells = cut(front_net, depth: wall + 1 mm)
@@ -53,15 +53,15 @@ part "קופסת כוורת" {
   // Honeycomb of the back
   sketch back_net on xz(wall + 1 mm - width / 2) {
     window = polygon([[x0 + post, base], [-x0 - post, base], [-x0 - post, high - rim - back_drop * (length - post)], [x0 + post, high - rim - back_drop * post]])
-    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 1 mm))
+    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
   back_cells = cut(back_net, depth: wall + 1 mm)
 
-  // Honeycomb of the low short side
+  // Honeycomb of the low short side; its window has a sliver up to full height, so its rows line up with the other sides
   sketch right_net on yz(length / 2) {
-    window = polygon([[y0 + post, base], [-y0 - post, base], [-y0 - post, low - rim + back_drop * post], [y0 + post, next - rim - back_drop * post]])
-    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 1 mm))
+    window = polygon([[y0 + post, base], [-y0 - post, base], [-y0 - post, low - rim + back_drop * post], [y0 + post + 0.5 mm, next - rim - back_drop * post], [y0 + post, high - rim]])
+    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
   right_cells = cut(right_net, depth: wall + 1 mm)
@@ -69,7 +69,7 @@ part "קופסת כוורת" {
   // Honeycomb of the high short side
   sketch left_net on yz(wall + 1 mm - length / 2) {
     window = rect(width - 2 * post, high - rim - base, center: [0, (high - rim + base) / 2])
-    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 1 mm))
+    cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 0.578 * cell))
     net = window & cells
   }
   left_cells = cut(left_net, depth: wall + 1 mm)
