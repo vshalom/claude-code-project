@@ -6,7 +6,7 @@
   "apple": {"model": "apple", "at": ["main.xmax + 60 mm", "-45 mm", 0]},
   "apple_b": {"model": "apple", "at": ["main.xmax + 150 mm", "15 mm", 0], "turn": [0, 0, "70 deg"]},
   "lemon": {"model": "lemon", "at": ["main.xmin - 70 mm", "-40 mm", 0]}},
- "grips": {"design": {"kind": "edge", "at": [0, "main.ymin + 1.5 mm", "62 mm"], "from": [0, 0, 1], "thumb": [0, -1, 0]}},
+ "grips": {"design": {"kind": "edge", "at": [0, "main.ymin + 1.5 mm", "75 mm"], "from": [0, 0, 1], "thumb": [0, -1, 0]}},
  "camera": {"from": ["24 deg", "16 deg"], "at": ["15 mm", 0, "55 mm"], "span": "520 mm"},
  "scenes": [
   {"title": "ממלאים בפירות", "duration": "8 s", "expect": ["apple on design", "apple_b on design", "lemon on design", "design stays upright"],

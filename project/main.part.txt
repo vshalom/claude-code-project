@@ -9,7 +9,7 @@ part "קופסת כוורת" {
   param length = 175 mm in 100..250 mm "אורך"
   param width = 120 mm in 70..250 mm "רוחב"
   param high = 90 mm in 60..200 mm "גובה בשתי הפינות הרחוקות"
-  param low = 50 mm in 35..200 mm "גובה בפינה הימנית הקדמית"
+  param low = 50 mm in 35..200 mm "גובה בפינה הימנית האחורית"
   param wall = 3 mm in 2..6 mm "עובי דופן"
   param floor_t = 3 mm in 2..8 mm "עובי תחתית"
   param cell = 12 mm in 6..25 mm "גודל תא"
@@ -18,12 +18,12 @@ part "קופסת כוורת" {
   param base = 8 mm in 5..20 mm "פס תחתון מלא"
   param post = 8 mm in 6..20 mm "עמוד פינה"
 
-  // why: the fourth corner climbs from the low one at the same slope as the long front side
+  // why: the fourth corner climbs from the low one at the same slope as the long back side
   let next = low + (high - low) * width / length
   let x0 = -length / 2
   let y0 = -width / 2
-  let front_drop = (high - low) / length
-  let back_drop = (high - next) / length
+  let front_drop = (high - next) / length
+  let back_drop = (high - low) / length
 
   // The solid block that the box is hollowed from
   sketch plan on xy { outline = rect(length, width, corner: 4 mm) }
@@ -35,7 +35,7 @@ part "קופסת כוורת" {
 
   // The sloping top: straight along each side, through all four corner heights
   let u = formula(a, is: (1 - a) / 2)
-  let v = formula(b, is: (1 + b) / 2)
+  let v = formula(b, is: (1 - b) / 2)
   let crown = plot(b, from: -1.2, to: 1.2, count: 5, at: plot(a, from: -1.2, to: 1.2, count: 5, at: [a * length / 2, b * width / 2, low + (high - low) * u(a) + (next - low) * v(b) * (1 - u(a))]))
   slope = cut(surface: crown, toward: [0, 0, 1])
 
@@ -60,7 +60,7 @@ part "קופסת כוורת" {
 
   // Honeycomb of the low short side
   sketch right_net on yz(length / 2) {
-    window = polygon([[y0 + post, base], [-y0 - post, base], [-y0 - post, next - rim - front_drop * post], [y0 + post, low - rim + front_drop * post]])
+    window = polygon([[y0 + post, base], [-y0 - post, base], [-y0 - post, low - rim + back_drop * post], [y0 + post, next - rim - back_drop * post]])
     cells = repeat(ngon(6, across: cell, turn: 30 deg), at: spread(window, step: cell + web, stagger: true, margin: 1 mm))
     net = window & cells
   }
